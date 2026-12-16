@@ -1,0 +1,8 @@
+raw/
+data/
+reports/
+vendor/
+__pycache__/
+*.pyc
+index.html
+*.next.html

@@ -1,0 +1,4 @@
+# The policy replay tests verify file hashes across platforms.
+*.py text eol=lf
+*.csv -text
+*.cmd text eol=crlf

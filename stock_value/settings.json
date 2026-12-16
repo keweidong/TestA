@@ -1,0 +1,18 @@
+{
+  "bank": {
+    "roe_retained_pct": [70, 85, 100],
+    "cost_pct": [12, 11, 10],
+    "perpetual_growth_pct": [3, 3, 3]
+  },
+  "dividend": {
+    "eps_growth_pct": [0, 5, 10],
+    "cost_pct": [10, 9, 8],
+    "perpetual_growth_pct": [2, 3, 4],
+    "mature_roe_pct": [15, 18, 20]
+  },
+  "overrides": {},
+  "benchmarks": {
+    "银行": ["sz399986", "中证银行"],
+    "白酒": ["sz399997", "中证白酒"]
+  }
+}

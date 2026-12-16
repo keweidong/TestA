@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>观策 · A 股政策观察</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f1f4f6;--ink:#162835;--nav:#102938;--teal:#086f68;--mint:#58d4b9;--sub:#637381;--edge:#dee5e9;--up:#c64434;--down:#057555;--pale:#e9f5f2}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 "Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+button,input,select{font:inherit;color:inherit}button,a,select,summary{cursor:pointer}button{border:0;background:none;padding:0}input,select,.btn{border:1px solid var(--edge);background:white;border-radius:7px;padding:7px 12px;min-width:0}
+input::placeholder{color:#8996a1}a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid #2f9dca;outline-offset:2px}
+h1,h2,h3,p{margin:0}h1{font-size:25px;letter-spacing:.4px;line-height:1.35}h2{font-size:17px}h3{font-size:16px}b,strong{font-weight:650}
+small,.sm{font-size:12px}.muted{color:var(--sub)}.num{font-family:Consolas,"SFMono-Regular",monospace;letter-spacing:.05px}.row,.pair,.brand,.btn{display:flex;align-items:center;gap:10px}.pair{justify-content:space-between}.wrap{flex-wrap:wrap}.col{display:flex;flex-direction:column;gap:14px;min-width:0}
+.icon{display:inline-block;vertical-align:-3px;flex:none;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.shell{max-width:1450px;padding:0 clamp(18px,3.8vw,62px);margin:auto}
+header{background:var(--nav);color:white}
+.top{display:flex;align-items:center;gap:clamp(20px,5vw,85px);height:68px}
+.brand{white-space:nowrap;gap:11px}.logo{width:34px;height:34px}.brand strong{font-size:20px;letter-spacing:2px}.brand span{border-left:1px solid #ffffff35;padding-left:14px;color:#cee0e6;letter-spacing:.6px;font-size:13px}
+nav{display:flex;align-self:stretch;gap:clamp(20px,3vw,42px)}nav button{position:relative;font-weight:550;font-size:15px;color:#bfd0d9;white-space:nowrap}
+nav button[aria-selected=true],nav button:hover{color:white}nav button[aria-selected=true]:after{content:"";position:absolute;height:3px;background:var(--mint);inset:auto 0 0;border-radius:3px 3px 0 0}
+.guide{margin-left:auto;color:#d0e2e7;white-space:nowrap;font-size:13px;gap:7px}.guide:hover{color:white}
+.lead{padding:22px 0 18px}.lead p{margin-top:5px;font-size:13px}.feedBtn{border:1px solid #d5dfe5;padding:8px 12px;border-radius:7px;font-size:13px;background:#ffffffb0;gap:8px}
+.dot{width:7px;height:7px;border-radius:50%;background:#1a9075;display:inline-block}.dot.warn{background:#c07918}
+.panel{background:white;border:1px solid var(--edge);border-radius:13px;box-shadow:0 2px 4px #142f4203}
+.workspace{display:grid;gap:20px;grid-template-columns:clamp(285px,25vw,348px) minmax(0,1fr);align-items:start}
+.rail{overflow:hidden;position:sticky;top:14px}.padded{padding:20px 22px}.railTop{padding:17px 18px 10px}
+.count{background:#f0f3f5;color:#566a75;font-size:12px;border-radius:5px;padding:1px 7px;display:inline-block;vertical-align:2px;font-weight:500}
+.tabs{display:flex;gap:4px;font-size:12px;background:#f0f3f5;border-radius:8px;padding:3px;margin:13px 0 0}.tabs button{flex:1;padding:5px;color:var(--sub);border-radius:6px;white-space:nowrap}
+.tabs button.on{background:white;color:var(--teal);font-weight:650;box-shadow:0 1px 4px #16384912}
+.railRow{display:grid;grid-template-columns:minmax(80px,1fr) 74px 72px;gap:4px;align-items:center;width:100%;text-align:left;padding:0 17px;min-height:51px;border-top:1px solid #eff2f4}
+.railRow .name{font-size:14px;font-weight:600}.railRow .last{text-align:right;font-weight:500;font-size:12px}.railHead{font-size:12px;min-height:32px;border:0;color:var(--sub)}.railRow:hover:not(.active):not(.railHead){background:#f9fbfc}
+.railRow.active{background:#e9f5f3;box-shadow:inset 3px 0 var(--teal)}.railRow.active .name{color:var(--teal)}.railList{max-height:min(75vh,820px);overflow:auto;scrollbar-width:thin;scrollbar-color:#d3dde2 transparent}
+.up{color:var(--up)!important}.dn{color:var(--down)!important}.flat{color:var(--sub)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:550;border-radius:5px;padding:2px 8px;color:#556876;background:#edf2f5;white-space:nowrap}
+.pill.up{background:#fff0ed}.pill.dn{background:#e4f5ee}.pill.info{background:#e7f4f3;color:#11665f}.pill.wait{background:#fff2dd;color:#976018}
+.hero{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);overflow:hidden}.heroLeft{padding:22px 24px 21px}.heroLeft h2{font-size:23px;line-height:1.3}.details{font-size:12px;color:var(--sub);margin-top:6px}
+.verdict{margin:22px 0 12px;display:flex;align-items:center;gap:19px}.verdict>div+div{border-left:1px solid var(--edge);padding-left:19px}.verdict small{display:block;color:var(--sub);margin-bottom:4px}
+.call{font-size:30px;line-height:1.22;letter-spacing:-.5px;font-weight:700}.call.flat{font-size:24px;line-height:36px;color:#435863}.call svg{width:26px;height:26px;vertical-align:-1px;margin-left:5px}
+.score{font-size:24px;line-height:36px}.why{font-size:14px;line-height:1.8;color:#334e5c}.chartPanel{border-left:1px solid var(--edge);padding:22px 21px 15px;min-width:0;background:linear-gradient(115deg,#fbfdfd,white)}
+.chartPanel h3{font-size:14px}.legend{font-size:12px;gap:16px;color:#536777;margin:8px 0 2px}
+.swatch{width:15px;height:2px;display:inline-block;margin-right:5px;vertical-align:4px;background:var(--teal)}.swatch.bench{background:repeating-linear-gradient(90deg,#8493a5 0 4px,transparent 4px 6px)}
+.graph{position:relative;margin-top:6px}.graph svg{display:block;width:100%;overflow:visible}.tip{display:none;position:absolute;top:0;background:#112938eb;color:white;font-size:12px;padding:7px 10px;border-radius:6px;pointer-events:none;white-space:nowrap;z-index:1}
+.chartFoot{font-size:12px;padding-top:6px;border-top:1px solid #edf1f3;color:var(--sub);gap:12px}.chartFoot b{font-size:14px;margin-left:5px}
+.sectionHead{margin-top:6px;gap:8px}.sectionHead button{font-size:13px;color:var(--teal)}.policy{overflow:hidden}
+summary{list-style:none}summary::-webkit-details-marker{display:none}
+.fold{padding:17px 22px;display:flex;align-items:center;gap:13px}.fold:hover{background:#fbfcfd}.fold h3{margin-top:6px;line-height:1.55;font-size:16px}.fold .main{flex:1;min-width:0}
+.meta{color:var(--sub);font-size:12px;gap:9px;flex-wrap:wrap}.twist{width:17px;height:17px;color:#778b96;flex:none;transition:transform .15s}details[open]>.fold>.twist{transform:rotate(180deg)}
+.content{margin:0 22px;padding:16px 0 18px;border-top:1px solid #e6ebee}
+.evidence{font-size:13px;color:#39515f;line-height:1.8;border-left:3px solid #82afa9;padding:7px 12px;background:#f4f8f9;overflow-wrap:anywhere}
+.fact{font-size:12px;color:var(--teal);font-weight:600;margin-right:7px}
+.bodyLabel{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:650;margin:15px 0 7px}
+.chain{display:flex;gap:5px;align-items:stretch;margin:9px 0 13px}.step{background:#f4f7f9;border-radius:8px;display:flex;flex:1;justify-content:center;align-items:center;font-size:13px;text-align:center;padding:12px 8px;line-height:1.6;min-width:0}
+.step:first-child{background:var(--pale);color:#126960}.step:last-child.up{background:#fff1ed}.step:last-child.dn{background:#e6f5ee}.chain>.icon{align-self:center;color:#96a6b1;width:15px}
+.risk{display:flex;gap:9px;align-items:baseline;color:#526674;font-size:13px;line-height:1.8}.risk b{font-size:12px;flex-shrink:0;color:#8a601b}
+.calc{color:var(--sub);font-size:12px;margin-top:13px}.policyFooter{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;font-size:12px;background:#fafcfd;padding:11px 22px;border-top:1px solid #ebeff1}
+.link{color:var(--teal);font-size:13px;display:inline-flex;gap:4px;align-items:center}.link:hover{text-decoration:underline}.link .icon{width:14px;height:14px}
+.filter{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.filter input{flex:1;min-width:150px}.filter input,.filter select{height:39px;font-size:13px}.btn{font-size:13px;color:var(--teal);gap:6px}.btn:hover,.feedBtn:hover{border-color:#99b9ba;background:#fdffff}
+.blank{font-size:14px;text-align:center;color:var(--sub);padding:36px 16px}.blank b{display:block;color:#3d5261;font-size:16px;margin-bottom:7px}
+.banner{font-size:13px;background:#fff5de;padding:10px 14px;border-radius:8px;color:#855413;margin-bottom:14px}
+.metrics{display:flex;gap:0;padding:18px 0;flex-wrap:wrap}.metrics>div{padding:0 24px;border-right:1px solid var(--edge);flex:1}.metrics>div:last-child{border:0}.metrics strong{display:block;font-size:24px}
+table{width:100%;border-collapse:collapse;text-align:left}th{font-size:12px;color:var(--sub);font-weight:550;background:#f7f9fa}th,td{white-space:nowrap;padding:13px 16px;border-bottom:1px solid #e8edf0}tr:last-child td{border:0}.scroll{overflow:auto}.explain{font-size:13px;line-height:1.95;color:#536675}.explain h3{margin:14px 0 5px;color:var(--ink);font-size:15px}
+dialog{border:0;padding:0;border-radius:14px;color:var(--ink);width:min(660px,95vw);max-height:90vh;box-shadow:0 30px 120px #12243130}dialog::backdrop{background:#10293866}dialog .cap{padding:17px 22px;border-bottom:1px solid var(--edge);position:sticky;top:0;background:white;z-index:2}dialog .inner{padding:4px 22px 22px}.close{display:flex;border-radius:5px;padding:6px;background:var(--bg)}.feedLine{padding:12px 0;border-bottom:1px solid var(--edge);font-size:13px}
+footer{color:var(--sub);font-size:12px;padding:18px 0 26px}footer a{color:inherit}#reviewList{max-height:530px;overflow:auto}
+[hidden]{display:none!important}
+@media(max-width:1140px){.shell{padding:0 22px}.heroLeft,.chartPanel{padding:17px}.workspace{gap:14px;grid-template-columns:267px minmax(0,1fr)}.railRow{padding:0 14px;grid-template-columns:1fr 57px 62px}.chain{gap:2px}.step{padding:9px 5px}.verdict{gap:12px;margin:16px 0 12px}.verdict>div+div{padding-left:13px}.brand span{display:none}.call{font-size:26px}.call.flat{font-size:20px}.why{font-size:13px}}
+@media(max-width:930px){.workspace{grid-template-columns:1fr}.rail{position:static}.railTop{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:12px 15px}.tabs{margin:0}.tabs button{padding:5px 11px}.railHead{display:none}.railList{display:flex;gap:7px;padding:0 14px 12px;overflow:auto}.railRow{flex:none;width:auto;border:1px solid var(--edge);display:flex;gap:6px;min-height:37px;padding:5px 11px;border-radius:6px}.railRow.active{box-shadow:none;border-color:#76bbb2}.railRow .last{display:none}.railRow .name{font-size:13px}.heroLeft,.chartPanel{padding:20px}.top{gap:35px}}
+@media(max-width:690px){.shell{padding:0 13px}.top{height:auto;gap:0;flex-wrap:wrap;padding-top:12px}.brand strong{font-size:17px}.brand span{display:inline;font-size:12px}.logo{width:28px;height:28px}nav{order:3;width:100%;height:47px;gap:32px}nav button{font-size:14px}.lead{padding:16px 0 13px;display:block}.lead p{font-size:12px}h1{font-size:22px}.lead .feedBtn{margin-top:9px;padding:3px 7px;font-size:12px}.hero{grid-template-columns:1fr}.heroLeft,.chartPanel{padding:16px}.chartPanel{border-left:0;border-top:1px solid var(--edge)}.chartPanel h3{font-size:13px}.graph{max-width:420px;margin:4px auto}.verdict{margin:15px 0 10px}.why{font-size:14px}.railTop h2{font-size:14px}.tabs button{padding:4px 8px}.content{margin:0 14px}.fold,.policyFooter{padding:13px 14px}.fold h3{font-size:15px}.chain{flex-direction:column;gap:2px}.chain>.icon{transform:rotate(90deg)}.step{padding:7px;min-height:34px}.meta{gap:5px}.sectionHead{flex-wrap:wrap}.sectionHead h2{font-size:16px}.filter input{flex-basis:100%}.filter select{flex:1;max-width:47%}.padded{padding:15px}.metrics>div{padding:0 12px;min-width:45%;margin:5px 0}.metrics>div:nth-child(2){border:none}.metrics strong{font-size:21px}.guide{font-size:12px}.chartFoot{gap:6px}.chartFoot b{font-size:13px}footer{line-height:2}.railList:empty{display:none}.railList .blank{padding:10px}}
+@media print{header,.rail,.filter,.feedBtn,.sectionHead button,footer{display:none}.workspace{display:block}.panel{break-inside:avoid}body{background:white}.shell{padding:0}.hero{display:grid;grid-template-columns:1fr 1fr}}
+@media(max-width:930px){.railRow.railHead{display:none}.railList{scroll-snap-type:x proximity}.railRow{scroll-snap-align:start}.railList{scroll-padding:14px}}
+@media(max-width:850px){nav{gap:14px}}@media(max-width:690px){nav{justify-content:space-between;gap:8px}}
+</style>
+</head>
+<body>
+<header><div class="shell top">
+<div class="brand"><svg viewBox="0 0 40 40" class="logo" aria-hidden="true"><g fill="none" stroke="#66dcc4" stroke-width="2.3" stroke-linecap="round"><path d="M36 19A16 16 0 1 1 25 4.8"/><path d="M29.5 20a9.5 9.5 0 1 1-10-9.5"/><path d="M20 20 34 6"/></g><circle fill="white" cx="20" cy="20" r="3.5"/></svg><strong>观策</strong><span>A 股政策观察</span></div>
+<nav aria-label="主要功能"><button data-nav="home">板块研判</button><button data-nav="archive">政策库</button><button data-nav="history">预测复盘</button><a href="v2/index.html" style="display:flex;align-items:center;color:#71e6ca;white-space:nowrap;font-size:14px">第二版 ↗</a></nav>
+<button class="guide row" id="guide"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .4-1 1-1 2m0 3h.01"/></svg>判断方法</button>
+</div></header>
+<div class="shell">
+<div id="lead" class="lead pair"></div><div id="warnings"></div>
+<main id="main"></main>
+<footer class="pair wrap"><span>仅供研究 · 政策分未经回测校准，无法代表胜率。ETF 仅作板块价格参考。</span><button id="footStatus" class="link">来源与采集状态</button></footer>
+</div>
+<dialog id="drawer"><div class="cap pair"><h2 id="drawerTitle"></h2><button class="close" aria-label="关闭" id="close">关闭</button></div><div class="inner" id="drawerBody"></div></dialog>
+<script id="report" type="application/json">/*REPORT_DATA*/</script>
+<script>
+"use strict"
+const $=id=>document.getElementById(id)
+const data=JSON.parse($("report").textContent), {docs,rows,history:ledger,feeds}=data
+const today=data.now.slice(0,10)
+const safe=v=>String(v??"").replace(/[&<>"']/g,s=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[s]))
+const style=n=>n>0?"up":n<0?"dn":"flat"
+const signed=(n,s="")=>n==null?"—":(n>0?"+":"")+n.toFixed(2)+s
+const pill=(s,c="")=>`<span class="pill ${c}">${safe(s)}</span>`
+const path={up:"M3 17l6-6 4 4 8-10M14 5h7v7",dn:"M3 7l6 6 4-4 8 10m-7 0h7v-7",next:"M4 12h16m-6-6 6 6-6 6",down:"M6 9l6 6 6-6",link:"M14 4h6v6M20 4 10 14m0-9H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5",close:"M6 6l12 12M18 6 6 18",export:"M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5",layers:"M3 7l9-4 9 4-9 4-9-4zm0 5 9 4 9-4M3 17l9 4 9-4"}
+const icon=(name,c="")=>`<svg class="icon ${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${path[name]}"/></svg>`
+const link=(url,text="查看原文")=>String(url||"").startsWith("https://")?`<a class="link" href="${safe(url)}" rel="noopener noreferrer" target="_blank">${safe(text)} ${icon("link")}</a>`:""
+const blank=(title,body="")=>`<div class="blank"><b>${safe(title)}</b>${safe(body)}</div>`
+const stamp=(d)=>safe(d.replace("T"," ").slice(0,16))
+const filters={q:"",sector:"",direction:"",days:"90",stage:""}
+const found=docs.filter(d=>d.hits.length).length, total=rows.filter(r=>r.direction).length
+const dateHere=new Date(Date.now()+8*3600000).toISOString().slice(0,10)
+let tab="home", selected=rows[0].sector, group=0
+const modal=(title,body)=>{
+ $("drawerTitle").textContent=title
+ $("drawerBody").innerHTML=body
+ $("drawer").showModal()
+ $("drawer").scrollTop=0
+}
+$("close").innerHTML=icon("close")
+$("close").onclick=()=>$("drawer").close()
+$("drawer").onclick=e=>{if(e.target===$("drawer")&&e.clientX<$("drawer").getBoundingClientRect().left)$("drawer").close()}
+$("guide").onclick=()=>modal("如何读这份判断",`<div class="explain">
+<h3>01　观察对象</h3>
+<p>每个板块选一只境内 ETF 作价格参考，比较生成判断当日收盘价与之后第 5 个沪深 300 交易日的收盘价。偏涨指后者更高，偏跌指更低。只看未复权收盘价，分红、折算和跟踪误差都可能影响结果。</p>
+<h3>02　从文件到经营影响</h3>
+<p>采集官方栏目，按链接和规范化标题去重。按披露日期计时，正文须能提取具体措施。结合逐条研判和句内规则，区分直接、间接、正面、负面和净影响不明。未匹配的文件留在政策库。只在标题或附件中出现的内容可能遗漏。</p>
+<h3>03　从影响到净分</h3>
+<p>近 14 个自然日（含当日）内，只有正式文件可计分。一般影响为 ±1，明确税率、补贴等较强措施为 ±2，方向不明为 0。直接影响乘 1，间接乘 0.5。提取到的起始日期距今超过 30 日再乘 0.5。随披露时间衰减，每过 5 个自然日权重减半。同一文件每个板块最多记一次，汇总时正负抵消。会议、解读、征求意见等只展示倾向。</p>
+<h3>04　何时给出涨跌方向</h3>
+<p>净分绝对值至少 0.75，且至少为各项绝对分之和的 60%，必须有同向直接措施。若近 5 日顺向跑赢或跑输大盘至少 4 个百分点、逆向相差至少 3 个百分点，或沪深 300 逆向波动达到 3%，均暂停判断。走势只用于提示预期可能已反映或市场出现冲突，未测量真实市场预期。</p>
+<h3>05　数据缺口与复盘</h3>
+<p>当日收盘数据缺失、栏目更新失败或近期有正文缺失时不生成相应方向。每日首次有效方向存档，后续同日刷新可能有新信息。平盘按未命中处理，待到期不计入命中。相邻窗口重叠，样本不独立。以上门槛是初版假设，尚无有效性验证。</p>
+</div>`)
+function status(){
+ modal("来源与采集状态",`<div class="explain"><h3>政策栏目 · ${feeds.length}</h3>
+ <p>按栏目显示近 90 个自然日内发现的列表记录，来源间可能重复。各网站近期列表长度不同，历史收录并不完整。日期按栏目披露日计算。</p></div>
+ ${feeds.map(f=>`<div class="pair feedLine wrap"><div>${link(f.name==="国务院"?"https://www.gov.cn/zhengce/zuixin/":f.url,f.name)}<div class="sm muted">检查于 ${stamp(f.checked||"")} · 最近披露 ${safe(f.latest||"—")}</div></div>${f.error?pill("失败","wait"):`<span>${f.count} 条</span>`}${f.error?`<p>${safe(f.error)}</p>`:""}</div>`).join("")}
+ <div class="explain"><h3>正文覆盖</h3><p>看板保留 ${docs.length} 条，${docs.filter(d=>!d.error).length} 条提取到网页正文。共 ${found} 条与已跟踪板块建立了联系。提取范围不含独立附件。正文异常可从下方链接核对。</p>
+ ${docs.filter(d=>d.error).map(d=>`<p>${link(d.url,d.title)} · ${safe(d.error)}</p>`).join("")}
+ <h3>收盘价来源</h3><p>北京时间 15:30 后接受当天日线。${link(data.index.url,"沪深 300 · "+(data.index.vendor||"行情不可用"))} ${safe(data.index.error||"")}</p></div>
+ ${rows.map(r=>`<div class="pair feedLine wrap"><span>${safe(r.sector)}　${safe(r.code)}　${link(r.url,r.vendor)}</span><span>${safe(r.asof||"—")}</span>${r.error?`<small>${safe(r.error)}</small>`:""}</div>`).join("")}`)
+}
+$("footStatus").onclick=status
+function lead(){
+ const ok=feeds.filter(f=>!f.error).length
+ const labels={home:["板块研判",`今日披露 ${docs.filter(d=>d.date===today).length} 条 · 库内最新 ${docs[0]?.date||"—"} · 展望 5 个交易日`],
+ archive:["政策库",`近 90 日收录 ${docs.length} 条 · 其中 ${found} 条涉及跟踪板块 · 收录范围以来源列表为准`],
+ history:["预测复盘","仅追踪首次留存的明确方向 · 新增判断到期后，更新时自动核对收盘价"]}
+ $("lead").innerHTML=`<div><h1>${labels[tab][0]}</h1><p class="muted">${safe(labels[tab][1])}</p></div>
+ <button class="feedBtn row" id="status"><span class="dot ${ok<feeds.length?"warn":""}"></span>${ok}/${feeds.length} 个栏目 <span class="muted">· ${stamp(data.now)}</span>${icon("down")}</button>`
+ $("status").onclick=status
+ const flags=[data.preview?"仅预览，本次判断未写入复盘。":"",dateHere!==today?`当前打开的是 ${today} 的快照。请查看最新的 index.html 或运行更新程序。`:"",data.warning]
+ $("warnings").innerHTML=flags.filter(Boolean).map(x=>`<div class="banner">${safe(x)}</div>`).join("")
+}
+function hitBody(d,h){
+ const n=h.points, points=signed(h.score)
+ return `<div class="content">
+ <div class="evidence"><span class="fact">原文摘句</span>“${safe(h.quote)}”${h.second?` / “${safe(h.second)}”`:""}</div>
+ <div class="bodyLabel"><span>${safe(h.sector)} · ${safe(h.label)}</span>${pill(n>0?"正面":n<0?"负面":"影响待定",style(n))}${pill(h.direct?"直接":"间接")}</div>
+ <p class="why">${safe(h.why)}</p>
+ <div class="bodyLabel">${icon("layers")} 传导链路</div>
+ <div class="chain">${h.chain.map((step,i)=>`<div class="step ${i===h.chain.length-1?style(n):""}">${safe(step)}</div>`).join(icon("next"))}</div>
+ <div class="risk"><b>反证与跟踪</b><span>${safe(h.risk)}</span></div>
+ <div class="calc">${safe(h.origin)}　·　${h.omit?safe(h.omit)+"，本次不计分":`影响 ${n>0?"+":""}${n} × 相关度 ${h.direct?"1":"0.5"}${h.delayed?" × 远期 0.5":""} × 时效 ${Math.pow(2,-d.age/5).toFixed(3)} = <b class="${style(h.score)} num">${points}</b>`}</div>
+ </div>`
+}
+function card(d,focus="",open=false){
+ const hits=d.hits.filter(h=>!focus||h.sector===focus),h=hits[0]
+ return `<details class="policy panel"${open?" open":""}><summary class="fold"><div class="main">
+ <div class="meta row"><b title="采集栏目">${safe(d.source)}</b><span>${safe(d.date)}</span>${pill(d.stage,d.stage==="正式发布"?"info":d.stage==="征求意见"?"wait":"")}
+ ${focus?(h.score?pill(signed(h.score)+" 分",style(h.score)):pill("未计分")):
+ (hits.length?hits.map(t=>pill(t.sector+" "+(t.points>0?"正面":t.points<0?"负面":"待定"),style(t.points))).join(""):pill(d.error?"缺正文":"未匹配",d.error?"wait":""))}</div>
+ <h3>${safe(d.title)}</h3></div>${icon("down","twist")}</summary>
+ ${hits.length?hits.map(t=>hitBody(d,t)).join(""):`<div class="content muted">${safe(d.error||"暂未识别出对跟踪板块的具体影响。该文件未纳入涨跌判断。")}</div>`}
+ <div class="policyFooter"><span class="muted">${d.effective?`文中起始日期 ${safe(d.effective)} · `:""}首次收录 ${stamp(d.first)}</span>
+ ${hits.length&&focus===""?`<button class="link" data-jump="${safe(h.sector)}">查看${safe(h.sector)}研判 ${icon("next")}</button>`:""}${link(d.url,"官方原文")}</div></details>`
+}
+function chart(r){
+ if(!r.series?.length)return blank("缺少连续的收盘价",r.error)
+ const W=400,H=153,L=42,R=385,T=12,B=129,pts=r.series
+ const a=pts.map(p=>100*(p[1]/pts[0][1]-1)),b=pts.map(p=>100*(p[2]/pts[0][2]-1))
+ const hi=Math.max(1,Math.ceil(Math.max(...a,...b))),lo=Math.min(-1,Math.floor(Math.min(...a,...b)))
+ const X=i=>L+(R-L)*i/(pts.length-1),Y=v=>T+(B-T)*(hi-v)/(hi-lo)
+ const draw=arr=>arr.map((v,i)=>`${i?"L":"M"}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join(" ")
+ let grid=""
+ for(let j=0;j<=4;j++){
+  const v=lo+(hi-lo)*j/4,y=Y(v)
+  grid+=`<line x1="${L}" x2="${R}" y1="${y}" y2="${y}" stroke="#e6ebef"/><text x="${L-7}" y="${y+4}" text-anchor="end">${+(v.toFixed(1))}%</text>`
+ }
+ return `<div class="graph" id="plot"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${safe(r.sector)}代表 ETF 与沪深 300 过去 20 个交易日累计价格变化" font-size="11.5" fill="#657986">
+ <defs><linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#0b8c7e" stop-opacity=".17"/><stop offset="1" stop-color="#0b8c7e" stop-opacity=".01"/></linearGradient></defs>
+ ${grid}<path d="${draw(a)} L${R} ${B}H${L}Z" fill="url(#fade)"/>
+ <path d="${draw(b)}" stroke="#8a9aac" stroke-width="1.8" stroke-dasharray="5 4" fill="none"/>
+ <path d="${draw(a)}" stroke="#0b7f74" stroke-width="2.5" stroke-linejoin="round" fill="none"/>
+ <circle cx="${R}" cy="${Y(a.at(-1))}" r="3.7" stroke="white" stroke-width="1.5" fill="#0b7f74"/>
+ ${[0,5,10,15,20].map(i=>`<text x="${X(i)}" y="147" text-anchor="middle">${pts[i][0].slice(5).replace("-","/")}</text>`).join("")}
+ <line id="cursor" x1="0" x2="0" y1="${T}" y2="${B}" stroke="#598688" stroke-dasharray="3 3" visibility="hidden"/>
+ </svg><div class="tip" id="tip"></div></div>`
+}
+function bindChart(r){
+ const plot=$("plot")
+ if(!plot)return
+ plot.onpointermove=e=>{
+  const rect=plot.getBoundingClientRect(),x=(e.clientX-rect.left)/rect.width
+  const i=Math.max(0,Math.min(20,Math.round((x*400-42)/343*20)))
+  const cursor=$("cursor"),tip=$("tip"),p=r.series[i],base=r.series[0]
+  cursor.setAttribute("x1",42+i*343/20);cursor.setAttribute("x2",42+i*343/20);cursor.setAttribute("visibility","visible")
+  tip.innerHTML=`${p[0]}<br>${safe(r.sector)} ${signed(100*(p[1]/base[1]-1),"%")}<br>沪深 300 ${signed(100*(p[2]/base[2]-1),"%")}`
+  tip.style.display="block";tip.style.left=Math.max(0,Math.min(rect.width-tip.offsetWidth,x*rect.width+(x>.54?-tip.offsetWidth-10:10)))+"px"
+ }
+ plot.onpointerleave=()=>{$("cursor").setAttribute("visibility","hidden");$("tip").style.display="none"}
+}
+function hero(r){
+ const d=style(r.direction),value=style(r.score),s=style(r.bias==="偏正面"?1:r.bias==="偏负面"?-1:0)
+ return `<section class="panel hero">
+ <div class="heroLeft">
+ <div class="row wrap"><h2>${safe(r.sector)}</h2>${pill(r.bias==="暂无线索"?"暂无线索":"政策"+r.bias,s)}</div>
+ <div class="details">代表 ETF <b>${safe(r.code.slice(2))}.${r.code.slice(0,2).toUpperCase()}</b>${r.close!=null?`　${r.asof.slice(5)} 收盘 ${r.close.toFixed(3)}`:""}</div>
+ <div class="verdict"><div><small>未来 5 个交易日</small><div class="call ${d}">${r.call}${r.direction?icon(d):""}</div></div>
+ <div><small>政策净分</small><b class="score num ${value}">${signed(r.score)}</b></div></div>
+ <p class="why">${safe(r.reason)}</p></div>
+ <div class="chartPanel">
+ <div class="pair wrap"><h3>近 20 个交易日走势</h3><small class="muted">区间起点为 0%</small></div>
+ <div class="legend row"><span><i class="swatch"></i>${safe(r.sector)} ETF</span><span><i class="swatch bench"></i>沪深 300</span></div>
+ ${chart(r)}
+ <div class="chartFoot row wrap"><span>板块近 5 日<b class="num ${style(r.move)}">${signed(r.move,"%")}</b></span><span>沪深 300<b class="num ${style(r.market)}">${signed(r.market,"%")}</b></span></div></div></section>`
+}
+function home(){
+ $("main").innerHTML=`<div class="workspace">
+ <aside class="rail panel"><div class="railTop"><div class="pair"><h2>板块一览 <span class="count">${rows.length}</span></h2></div>
+ <div class="tabs">${["全部",`有线索 ${rows.filter(r=>r.count).length}`,`有方向 ${total}`].map((label,i)=>`<button data-group="${i}" class="${group===i?"on":""}">${label}</button>`).join("")}</div></div>
+ <div class="railHead railRow"><span>板块</span><span>净分</span><span class="last">5 日判断</span></div><div id="sectors" class="railList"></div></aside>
+ <div id="detail" class="col"></div></div>`
+ fillRail()
+ renderDetail()
+}
+function fillRail(){
+ const list=rows.filter(r=>group===0||(group===1?r.count:r.direction))
+ if(list.length&&!list.some(r=>r.sector===selected))selected=list[0].sector
+ $("sectors").innerHTML=list.map(r=>`<button class="railRow ${r.sector===selected?"active":""}" data-sector="${safe(r.sector)}" aria-pressed="${selected===r.sector}"><span class="name">${safe(r.sector)}</span>
+ <b class="num ${style(r.score)}">${r.count?signed(r.score):"—"}</b><span class="last ${style(r.direction)}">${r.direction?pill(r.call,style(r.direction)):r.call}</span></button>`).join("")||blank("暂无匹配板块","可切回全部查看")
+}
+function renderDetail(){
+ const r=rows.find(x=>x.sector===selected)
+ const related=docs.filter(d=>d.age<14&&d.hits.some(x=>x.sector===selected))
+ const strength=d=>Math.abs(d.hits.find(x=>x.sector===selected).score)
+ related.sort((a,b)=>strength(b)-strength(a))
+ const old=docs.filter(d=>d.age>=14&&d.hits.some(h=>h.sector===selected))
+ $("detail").innerHTML=hero(r)+`
+ <div class="sectionHead pair"><h2>政策依据 <span class="count">${r.count}</span>　<small class="muted" style="font-weight:400">近 14 日 · ${r.used} 条计分</small></h2>
+ <button id="showRelated">查看 90 日记录 ${icon("next")}</button></div>
+ ${related.map((d,i)=>card(d,selected,i===0)).join("")||`<div class="panel">${blank("近 14 日暂无匹配政策",old.length?`政策库还有 ${old.length} 条较早记录。`:"可以到政策库查看尚未分类的文件。")}</div>`}
+ ${!related.length&&old.length?`<h3 class="muted">最近一次相关披露 · 已过计分期</h3>${card(old[0],selected,true)}`:""}`
+ $("showRelated").onclick=()=>{Object.assign(filters,{sector:selected,days:"90",q:"",direction:"",stage:""});navigate("archive")}
+ bindChart(r)
+}
+function selectSector(name){
+ selected=name
+ if(tab!=="home"){group=0;navigate("home")}
+ else{
+  for(const button of document.querySelectorAll("[data-sector]")){
+   const active=button.dataset.sector===name
+   button.classList.toggle("active",active);button.setAttribute("aria-pressed",active)
+  }
+  renderDetail()
+ }
+ const chosen=document.querySelector(".railRow.active")
+ if(chosen&&window.innerWidth<=930)chosen.scrollIntoView({block:"nearest",inline:"nearest"})
+ if($("detail").getBoundingClientRect().top<0)window.scrollTo({top:0,behavior:"instant"})
+}
+function options(entries,v){return entries.map(([k,t])=>`<option value="${safe(k)}"${k===v?" selected":""}>${safe(t)}</option>`).join("")}
+function archive(){
+ $("main").innerHTML=`<div class="col"><section class="panel padded"><div class="filter">
+ <input id="query" value="${safe(filters.q)}" type="search" placeholder="搜索政策、机构或影响原因" aria-label="搜索政策">
+ <select id="sector" aria-label="按板块筛选">${options([["","全部板块"],...rows.map(r=>[r.sector,r.sector])],filters.sector)}</select>
+ <select id="direction" aria-label="按影响筛选">${options([["","全部影响"],["pos","正面"],["neg","负面"],["mix","影响待定"],["unknown","未匹配"]],filters.direction)}</select>
+ <select id="stage" aria-label="按阶段筛选">${options([["","全部阶段"],...["正式发布","征求意见","会议或解读","待核实"].map(v=>[v,v])],filters.stage)}</select>
+ <select id="days" aria-label="按日期筛选">${options([["90","近 90 日"],["30","近 30 日"],["14","近 14 日"],["7","近 7 日"],["1","今日"]],filters.days)}</select>
+ <button class="btn" id="clear">重置</button></div></section>
+ <div class="pair"><span class="muted" id="howmany"></span><button class="btn" id="download">${icon("export")}导出筛选结果</button></div>
+ <div id="items" class="col"></div></div>`
+ $("query").oninput=e=>{filters.q=e.target.value.trim();fillArchive()}
+ for(const k of ["sector","direction","stage","days"])$(k).onchange=e=>{filters[k]=e.target.value;fillArchive()}
+ $("clear").onclick=()=>{Object.assign(filters,{q:"",sector:"",direction:"",stage:"",days:"90"});archive()}
+ fillArchive()
+}
+function fillArchive(){
+ const {q,sector,direction,days,stage}=filters
+ const match=h=>(!sector||h.sector===sector)&&(!direction||(direction==="pos"?h.points>0:direction==="neg"?h.points<0:direction==="mix"?h.points===0:false))
+ const result=docs.filter(d=>d.age<+days&&(!stage||d.stage===stage)&&
+  ((!sector&&!direction)||(direction==="unknown"&&!sector&&!d.hits.length)||d.hits.some(match))&&
+  (!q||[d.title,d.source,...d.hits.flatMap(h=>[h.sector,h.label,h.why,h.quote,...h.chain])].join(" ").toLowerCase().includes(q.toLowerCase())))
+ $("howmany").textContent=`找到 ${result.length} 条 · 按披露日排序`
+ $("items").innerHTML=result.map((d,i)=>card({...d,hits:d.hits.filter(match)},"",i===0&&!!(sector||direction||q))).join("")||`<div class="panel">${blank("没有符合条件的文件","请更换筛选条件或扩大日期范围。")}</div>`
+ $("download").disabled=!result.length
+ $("download").onclick=()=>exportRows(result,match)
+}
+function exportRows(result,match){
+ const out=[["披露日","来源","标题","阶段","板块","经营影响","政策分","直接性","原文摘句","原因","传导链路","跟踪","未计分原因","链接"]]
+ for(const d of result){
+  const hits=d.hits.filter(match)
+  for(const h of (hits.length?hits:[null]))out.push([d.date,d.source,d.title,d.stage,h?.sector,h?(h.points>0?"正面":h.points<0?"负面":"待定"):"未匹配",h?.score,h?(h.direct?"直接":"间接"):"",h?.quote,h?.why,h?.chain.join(" → "),h?.risk,h?.omit||d.error,d.url])
+ }
+ const cell=v=>'"'+(typeof v==="string"&&/^\s*[=+\-@]/.test(v)?"'":"")+String(v??"").replaceAll('"','""')+'"'
+ const file=new Blob(["\ufeff",out.map(row=>row.map(cell).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"})
+ const a=document.createElement("a");a.href=URL.createObjectURL(file);a.download=`政策筛选_${today}.csv`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+function historyTab(){
+ const ended=ledger.filter(r=>r.end), hits=ended.filter(r=>r.hit).length
+ const metrics=[["已留存判断",ledger.length],["等待到期",ledger.length-ended.length],["已到期",ended.length],["方向命中",ended.length?`${hits} / ${ended.length}`:"—"]]
+ $("main").innerHTML=`<div class="col"><div class="panel metrics">${metrics.map(([k,v])=>`<div><span class="muted">${k}</span><strong class="num">${v}</strong></div>`).join("")}</div>
+ <div class="sectionHead pair"><h2>判断记录</h2><a class="btn" href="history.csv" download>${icon("export")} 导出记录</a></div>
+ <div class="panel scroll" id="reviewList">${ledger.length?`<table><thead><tr>${["判断日期","板块 / ETF","5 日判断","起始收盘","到期日期","到期收盘","实际涨跌幅","结果","依据"].map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>
+ ${ledger.map((r,i)=>`<tr><td>${r.day}</td><td><b>${safe(r.sector)}</b> <small class="muted">${r.code.slice(2)}</small></td>
+ <td>${pill(r.call,style(r.direction))}</td><td class="num">${r.base.toFixed(3)}</td><td>${r.end||"—"}</td><td class="num">${r.end?r.last.toFixed(3):"—"}</td>
+ <td class="num ${style(r.actual)}">${signed(r.actual,"%")}</td><td>${r.end?pill(r.hit?"命中":"未命中",r.hit?"info":"wait"):pill("待核对")}</td>
+ <td><button class="link" data-trace="${i}">回看依据</button></td></tr>`).join("")}</tbody></table>`:blank("尚无明确判断","产生偏涨或偏跌判断后，这里会自动保留当时的依据。")}</div>
+ <div class="panel padded explain"><b>如何核对</b><p>每个板块每天仅留存第一条明确判断，后续刷新不回改。等到基准交易日满 5 天、对应 ETF 日线完整，再比较起止收盘价。平盘记作未命中，暂停判断不计样本。旧政策不会追填成历史预测。</p>
+ <p>样本窗口可能重叠，未复权价格可能受分红、折算影响。这里记录方向命中情况，无法代表可交易收益或未来胜率。</p></div></div>`
+}
+function trace(i){
+ const r=ledger[i]
+ modal(`${r.day} · ${r.sector} ${r.call}`,`<div class="explain"><h3>留存于 ${stamp(r.at)}　政策净分 ${signed(r.score)}</h3><p>${safe(r.reason)}</p></div>
+ ${r.references.map(ref=>`<h3 style="margin:18px 0 8px">${safe(ref.title)}</h3>${link(ref.url)}${hitBody(ref,ref.hit)}`).join("")}`)
+}
+function navigate(t){
+ tab=t
+ document.querySelectorAll("[data-nav]").forEach(node=>node.setAttribute("aria-selected",node.dataset.nav===t))
+ lead()
+ if(t==="home")home();else if(t==="archive")archive();else historyTab()
+ window.scrollTo(0,0)
+}
+document.addEventListener("click",e=>{
+ const el=e.target.closest("button")
+ if(!el)return
+ const a=el.dataset
+ if(a.nav){if(a.nav==="archive"&&tab!=="archive")Object.assign(filters,{sector:"",q:"",direction:"",stage:"",days:"90"});navigate(a.nav)}
+ if(a.group!==undefined){group=+a.group;home()}
+ if(a.sector||a.jump)selectSector(a.sector||a.jump)
+ if(a.trace!==undefined)trace(+a.trace)
+})
+navigate("home")
+</script>
+</body>
+</html>

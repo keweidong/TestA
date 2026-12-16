@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A 股因子研究台</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#07695d"/><path d="M8 24V17M14 24V10M20 24V14M26 24V7" stroke="#b7edda" stroke-width="3.2" stroke-linecap="round"/><path d="M8 10h.1M20 7h.1" stroke="white" stroke-width="3.3" stroke-linecap="round"/></svg>A 股因子研究台</div>
+  <nav id="nav" aria-label="研究视图"><button data-page="compare">模型对照</button><button data-page="stock">个股查询</button><button data-page="factors">因子实验</button><button data-page="quality">数据核验</button></nav>
+  <span class="snapshot" id="snapshot"></span>
+</div></header>
+<main class="wrap">
+<section id="compare">
+  <div class="heading"><div><div class="eyebrow">样本外检验　/　收盘后预测</div><h1>多股联合训练效果</h1><p>预测 5 个交易日后的复权收盘价是否上涨。只比较同一股票、同一日期的已知结果。</p></div>
+    <div class="filters">
+      <label>测试年份<select id="period"><option value="0">全部年份</option></select></label>
+      <label>交易市场<select id="venue"><option value="ALL">沪深京</option><option value="SH">沪市</option><option value="SZ">深市</option><option value="BJ">北交所</option></select></label>
+    </div>
+  </div>
+  <div class="row selector"><div class="pills" id="models"></div><button id="exportScores" class="action">导出对照表 <span>↓</span></button></div>
+  <div class="kpis" id="kpis" aria-live="polite"></div>
+  <div id="baseNote"></div>
+  <div class="twoCharts">
+   <article class="card">
+     <div class="row"><h2 id="lineTitle">月度方向准确率</h2><div class="pills compact" id="metric"><button data-m="0" class="on">准确率</button><button data-m="1">Brier</button></div></div>
+     <div class="legends" id="trendKeys"></div>
+     <div id="trend" class="plot"></div>
+     <div class="caption" id="interval"></div>
+   </article>
+   <article class="card">
+     <div class="row"><h2>概率校准</h2><span class="badge">分组检验</span></div>
+     <div class="explain">同组平均预测与实际上涨率越接近，对角线偏差越小。</div>
+     <div id="calib" class="plot"></div>
+     <div class="caption" id="calibInfo"></div>
+   </article>
+  </div>
+  <article class="card">
+   <div class="row"><h2>同样本模型对照</h2><span id="sized" class="muted"></span></div>
+   <div class="scroll"><table><thead><tr><th>训练方法</th><th>方向准确率 ↑</th><th>较单股变化</th><th>Brier ↓</th><th>对数损失 ↓</th><th>准确率差的 95% 区间</th></tr></thead><tbody id="modelRows"></tbody></table></div>
+   <p class="foot">上涨概率大于 50% 判作上涨，持平归入未涨。分数越低，概率误差越小。区间以交易日为单位，按连续 20 日分块重抽样 2,000 次。</p>
+  </article>
+  <div id="yearCards"></div>
+  <article class="card">
+    <div class="row"><h2>上涨与未涨的识别能力</h2><span class="muted">相同门槛 · 上涨概率大于 50%</span></div>
+    <div class="scroll"><table><thead><tr><th>训练方法</th><th>预测为上涨的比例</th><th>上涨识别率</th><th>未涨识别率</th><th>平衡准确率</th></tr></thead><tbody id="recallRows"></tbody></table></div>
+    <p class="foot">上涨识别率以实际上涨样本为分母，未涨识别率以实际未涨样本为分母。平衡准确率取两者的简单平均，能减少类别占比变化的影响。</p>
+  </article>
+</section>
+<section id="stock" hidden>
+ <div class="heading"><div><div class="eyebrow">证券档案　/　沪深京</div><h1>个股查询</h1><p>查看各股全期可比结果与最近一次模型估计。最后预测日可能早于数据截止日。</p></div><button class="action" id="exportStocks">导出当前列表 ↓</button></div>
+ <article class="card">
+ <div class="toolbar">
+  <label>名称或代码<input type="search" id="search" placeholder="如 600036 或 招商银行"></label>
+  <label>交易市场<select id="stockVenue"><option value="ALL">全部市场</option><option value="SH">沪市</option><option value="SZ">深市</option><option value="BJ">北交所</option></select></label>
+  <label>行业<select id="industry"></select></label>
+  <label>范围<select id="stockStatus"><option value="any">全部证券</option><option value="L">在市</option><option value="D">已退市</option><option value="matched">有配对测试</option><option value="missing">无日线</option></select></label>
+  <label>展示模型<select id="stockModel"></select></label>
+ </div>
+ <div class="row"><h2 id="stockCount"></h2><span class="muted">点选股票可查看详情</span></div>
+ <div class="scroll"><table><thead><tr><th>名称 / 代码</th><th>行业</th><th>日线数</th><th>配对样本</th><th>单股准确率</th><th>所选模型</th><th>末次上涨概率</th><th>预测日期</th></tr></thead><tbody id="stockRows"></tbody></table></div>
+ <div class="pager"><button class="action" id="prev">上一页</button><span id="pages"></span><button class="action" id="next">下一页</button></div>
+ </article>
+</section>
+<section id="factors" hidden>
+  <div class="heading"><div><div class="eyebrow">特征管理　/　独立试验</div><h1>因子实验</h1><p>勾选因子后重训扩展模型，保留原实验与固定的 5 因子对照。展开模块可查看公式和各因子贡献。</p></div></div>
+  <article class="card settings">
+    <div class="row"><div><strong id="countFactor"></strong><p id="trialHint"></p></div>
+    <div class="pills"><button id="restore">恢复默认</button><button id="exportConfig">导出配置 ↓</button><button id="run" class="primary">开始重训</button></div></div>
+    <div id="runStatus" role="status"></div>
+  </article>
+  <div id="trialResult"></div>
+  <div class="modules" id="modules"></div>
+  <p class="foot">所示贡献为最后测试年度参考树模型中该因子占全部分裂增益的比例，仅反映模型的使用程度。历史测试期内反复调参可能产生过拟合。</p>
+</section>
+<section id="quality" hidden>
+ <div class="heading"><div><div class="eyebrow">数据审计　/　研究口径</div><h1>数据覆盖与验证</h1><p id="qSubtitle"></p></div></div>
+ <div id="qualityBody"></div>
+</section>
+<footer>本地历史研究 · 概率不代表可实现收益，未模拟成交、费用和滑点。<span id="mode"></span></footer>
+</main>
+<dialog id="detail"><div class="row"><h2 id="detailTitle"></h2><button class="action" id="closeDetail">关闭 ×</button></div><div id="detailBody"></div></dialog>
+<div class="tooltip" id="tip" hidden></div>
+<script id="payload" type="application/json">/*DATA*/</script>
+<script>/*SCRIPT*/</script>
+</body></html>

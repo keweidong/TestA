@@ -1,0 +1,46 @@
+# Local credentials and development environments
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+*.pem
+*.key
+*.pfx
+*.p12
+*.local.json
+
+# Local archives, databases and logs
+/*.zip
+*.duckdb
+*.duckdb.wal
+*.sqlite*
+*.log
+*.tmp
+*.temp
+Thumbs.db
+.DS_Store
+
+# Daily snapshots and cached source documents
+/policy_radar/data/
+/policy_radar/logs/
+/policy_radar/reports/
+/policy_radar/history.csv
+/policy_radar/policy_factors.csv
+/policy_radar/index.html
+/policy_radar/today.md
+/policy_radar/backtest/cache/
+/policy_radar/backtest/data/policies.json.gz
+/policy_radar/backtest/report.html
+/policy_radar/v2/data/
+/policy_radar/v2/index.html
+/policy_radar/v2/chains.html
+/policy_radar/v2/report.html
+/policy_radar/v2/跟踪记录.csv
+/stock_value/history/
+/stock_value/report.html
+/stock_value/lookup.html
