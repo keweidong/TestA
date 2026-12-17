@@ -1,0 +1,75 @@
+:root{--side:208px}
+main{max-width:1720px}
+h1{letter-spacing:-.4px}
+h3 small{font-size:12px;font-weight:400;color:var(--muted);margin-left:8px}
+.better{color:#087363}.worse{color:#b0522c}
+.trajectory,.decision{display:flex;flex-direction:column}
+.trajectory>.note{margin-top:11px}
+.rates{flex:auto;display:grid;gap:7px;padding-block:6px}
+.rateLine{display:grid;grid-template-columns:5em 1fr 4em 3.9em;gap:8px;align-items:center;text-align:left;font-size:13px;white-space:nowrap;border-radius:6px;min-height:28px}
+.rateLine:hover{background:#f5faf9}
+.rateLine small,.rateLine b{text-align:right}
+.rateLine b{font-size:14px}
+.meter{height:10px;border-radius:3px;position:relative;background:#edf2f3;overflow:hidden}
+.meter i{height:100%;display:block;border-radius:2px}
+.meter:after{content:"";position:absolute;inset:0 auto 0 50%;width:1px;background:#597881}
+.insight{padding:13px 14px;border:1px solid #e6eceb;background:#f5f9f9;font-size:13px;color:#39525d;line-height:1.8;border-radius:9px;margin-top:13px}
+.insight b{color:#164b4c}
+.thin{height:7px}
+.tableRate{display:flex;align-items:center;justify-content:flex-end;gap:10px}
+.tableRate b{width:47px}.thin{width:80px}
+article>.table+.tint{margin-top:14px}
+.phase,.newFields{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:12px}
+.phase div{font-size:11px;color:#42636c;background:#f0f6f6;border-radius:8px;padding:11px}
+.phase b{display:block;font-size:12px;color:#143541;margin-block:6px}
+.phase div:last-child{background:#ddf4eb}
+.strip{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(17px,1fr));gap:4px}
+.strip.halves{grid-template-columns:repeat(13,minmax(0,1fr));gap:6px}
+.strip button{background:#198372;color:white;border-radius:5px;font-size:12px;min-height:28px;padding-block:6px}
+.strip button:hover{color:white;box-shadow:0 0 0 2px #173c3e}
+.strip button.onlyReturn{background:#6076ba}
+.strip button.onlyRisk{background:#a7cfd6;color:#204753}
+.strip button.neither{background:#e4ae6d;color:#472d10}
+.strip button.partial{border:1px dashed #1c424e;background:white;color:#1c424e}
+#walkTable,#foldList,#positions4,#plan4,#orders4,#equityList{max-height:575px}
+.envSplit{grid-template-columns:minmax(0,1.38fr) minmax(327px,1fr)}
+.matrix{display:grid;grid-template-columns:48px 1fr 1fr;align-items:center;text-align:center;gap:8px;color:#526570;font-size:12px;margin-top:13px}
+.matrix button{display:grid;line-height:1.4;background:#f8eee0;color:#76491d;min-height:69px;padding:8px 2px;border-radius:9px}
+.matrix strong{font-size:13px}
+.matrix b{font-size:23px;letter-spacing:-.45px}
+.matrix button.dark{background:#117868;color:white}
+.matrix button.weak{background:#eccead;color:#693800}
+.matrix button.uncertain{background:white;color:#52717a;border:1px dashed #aac1c6}
+.matrix button:hover{box-shadow:0 0 0 2px #163e45}
+.readings h3{font-size:14px;margin-block:20px 9px}
+.scale{display:flex;gap:3px}
+.scale span{flex:1;background:#e9eff5;text-align:center;padding:10px 0;color:#355167;line-height:1.75;border-radius:5px;font-size:12px}
+.scale span:nth-child(2){background:#f1f4f4}
+.scale span:last-child{background:#dbf1ea;color:#175d51}
+.volScale span:last-child{background:#f8ebdb;color:#71471c}
+#paper .kpi b{font-size:clamp(21px,1.8vw,30px)}
+#paperMenu{max-width:min(300px,62vw)}
+#ledgerBody,#ledgerBody .table{min-width:0}
+.ledgerFilter{margin-top:16px}
+.newFields label{min-width:0}
+.newFields input{width:100%}
+#paperActions{margin-bottom:7px}
+@media(max-width:1250px){:root{--side:182px}.rateLine{font-size:12px;gap:6px}.rateLine b{font-size:13px}td,th{padding-inline:10px}}
+@media(max-width:865px){.envSplit{grid-template-columns:1fr}.strip.halves{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media(max-width:705px){
+ .strip.halves{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .phase,.newFields{grid-template-columns:1fr}
+ .rateLine{gap:8px}
+ .matrix{grid-template-columns:32px 1fr 1fr;gap:6px}
+ .matrix button{font-size:11px}
+ #paperActions button{padding-inline:9px;font-size:12px}
+ .row select{max-width:100%}
+ #overview .kpi small{word-spacing:-.5px;letter-spacing:-.18px}
+ #overview .intro{line-height:1.8;text-wrap:balance}
+ #paper .pill button{padding-inline:6px}
+ #paper .kpi b{font-size:clamp(16px,4.6vw,23px);letter-spacing:-.5px}
+ .pill button{padding-inline:8px}
+ label,.pill,.controls,.row{min-width:0;max-width:100%}
+ nav a{white-space:nowrap}
+}
+@media(max-width:375px){#paper .kpi b{font-size:16px}.pill button{padding-inline:6px}.kpi b{font-size:21px}}

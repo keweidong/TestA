@@ -5,4 +5,5 @@ vendor/
 __pycache__/
 *.pyc
 index.html
+!v4/web/index.html
 *.next.html

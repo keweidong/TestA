@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A 股研究台 · 第二版</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<aside>
+ <div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" fill="none"><rect width="36" height="36" rx="11" fill="#68e2c4"/><path d="M8 25V16M14.5 25V10M21 25V15M27.5 25V8" stroke="#0e3436" stroke-width="3" stroke-linecap="round"/><path d="M7 11h2M20 9h2" stroke="#0e3436" stroke-width="2.4" stroke-linecap="round"/></svg><span>A 股研究台</span><em>V2</em></div>
+ <div class="navLabel">研究视图</div>
+ <nav aria-label="研究视图">
+  <a href="#market"><i data-icon="market"></i>市场总览</a>
+  <a href="#rank"><i data-icon="rank"></i>全市场排行</a>
+  <a href="#factor"><i data-icon="factor"></i>因子分析</a>
+  <a href="#backtest"><i data-icon="backtest"></i>策略回测</a>
+ </nav>
+ <div class="sideFoot">
+   <div class="navLabel">工作区</div>
+   <a id="v1" href="index.html" target="_blank" rel="noopener"><i data-icon="sliders"></i>第一版与因子实验<i data-icon="open"></i></a>
+   <button id="help"><i data-icon="info"></i>研究方法</button>
+   <div class="source"><span id="connection"></span><b id="latest"></b><small>行情快照 · 沪深京</small></div>
+ </div>
+</aside>
+<main>
+ <section id="market"></section>
+ <section id="rank" hidden></section>
+ <section id="factor" hidden></section>
+ <section id="backtest" hidden></section>
+ <footer><span>基于历史数据的研究模拟，概率和回测结果均不保证未来表现。</span><button id="guide">查看研究方法 ↗</button></footer>
+</main>
+<dialog id="dialog"><div class="pair"><h2 id="dialogTitle"></h2><button class="square" id="close" aria-label="关闭窗口">×</button></div><div id="dialogBody"></div></dialog>
+<div id="tip" hidden></div><div id="toast" role="status" hidden></div>
+<script id="payload" type="application/json">/*PAYLOAD*/</script>
+<script>
+'use strict';
+/*core*/
+/*market*/
+/*ranks*/
+/*factors*/
+/*strategy*/
+start();
+</script>
+</body>
+</html>

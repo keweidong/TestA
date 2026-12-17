@@ -25,9 +25,13 @@ def universe():
 
 def readfile(path):
     return json.loads(gzip.decompress(path.read_bytes()))
-def load_panel(folder,only=None):
+def load_panel(folder,only=None,prior=()):
     uni=universe()
-    idx=readfile(folder/'000300.SH.json.gz')
+    # Optional non-overlapping index calendars allow version 4 to extend the cache.
+    # Individual series can contain older observations after a suspension.
+    sources=[*prior,folder]
+    calendars=[readfile(p/'000300.SH.json.gz') for p in sources]
+    idx=[r for block in calendars for r in block]
     days=[r[0] for r in idx]
     if days!=sorted(set(days)) or len(days)<500:raise ValueError("指数日历错误")
     calendar=pd.DataFrame(dict(tid=np.arange(len(days),dtype=np.int32),trade_date=pd.to_datetime(days),
@@ -44,11 +48,12 @@ def load_panel(folder,only=None):
     a['uncertain']=np.zeros((N,T),bool)
     actions=[];missing=[];issues=[];dups=0
     for k,r in enumerate(uni.itertuples()):
-        file=folder/(r.symbol+'.json.gz')
-        if not file.exists():missing.append(r.symbol);continue
+        files=[(p/(r.symbol+'.json.gz'),block[0][0],block[-1][0]) for p,block in zip(sources,calendars)]
+        files=[x for x in files if x[0].exists()]
+        if not files:missing.append(r.symbol);continue
         first=max(r.list_date.strftime('%Y-%m-%d'),'2021-11-15' if r.exchange=='BJ' else days[0])
         last=r.delist_date.strftime('%Y-%m-%d') if pd.notna(r.delist_date) else days[-1]
-        raw=readfile(file)
+        raw=[v for file,a0,b0 in files for v in readfile(file) if a0<=v[0]<=b0]
         sub=[x for x in raw if first<=x[0]<=last and x[0] in lookup]
         if not sub:missing.append(r.symbol);continue
         pos=np.array([lookup[x[0]] for x in sub])

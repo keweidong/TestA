@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A 股研究台 · 第三版</title>
+<style>/*CSS*/</style></head>
+<body>
+<aside>
+ <div class="brand"><svg viewBox="0 0 36 36" width="36" height="36" fill="none"><rect width="36" height="36" rx="11" fill="#6ce5c6"/><path d="M8 25V16M14.5 25V10M21 25V15M27.5 25V8" stroke="#10353b" stroke-width="3" stroke-linecap="round"/><path d="M7 11h2M20 9h2" stroke="#10353b" stroke-width="2.4" stroke-linecap="round"/></svg><span>A 股研究台</span><em>V3</em></div>
+ <div class="navLabel">组合研究</div>
+ <nav aria-label="组合研究">
+  <a href="#overview"><i data-icon="market"></i>版本对照</a>
+  <a href="#lab"><i data-icon="sliders"></i>持仓与止损</a>
+  <a href="#finance"><i data-icon="rank"></i>财务因子</a>
+  <a href="#validation"><i data-icon="backtest"></i>稳健性检验</a>
+ </nav>
+ <div class="sideFoot">
+  <div class="navLabel">工作区</div>
+  <a id="v2link" href="v2.html" target="_blank" rel="noopener"><i data-icon="factor"></i>第二版研究台<i data-icon="open"></i></a>
+  <button id="help"><i data-icon="info"></i>研究说明</button>
+  <div class="source"><span id="service"></span><b id="snapshot"></b><small>历史数据 · 沪深京</small></div>
+ </div>
+</aside>
+<main>
+ <section id="overview"></section><section id="lab" hidden></section><section id="finance" hidden></section><section id="validation" hidden></section>
+ <footer><span>历史模拟，未连接券商。收益与风险会随调仓日、费用及市场环境变化。</span><button id="guide">研究说明 ↗</button></footer>
+</main>
+<dialog id="dialog"><div class="pair"><h2 id="dialogTitle"></h2><button class="square" id="close" aria-label="关闭">×</button></div><div id="dialogBody"></div></dialog>
+<div id="tip" hidden></div><div id="toast" role="status" hidden></div>
+<script type="application/json" id="payload">/*DATA*/</script>
+<script>
+'use strict';
+/*CODE*/
+initV3()
+</script>
+</body>
+</html>
